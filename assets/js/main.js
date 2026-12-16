@@ -152,6 +152,10 @@
     var slides = $$(".event-slide", slider);
     var dots = $$('[data-slide-to]', slider);
     var active = 0;
+    var description = $(".event-description");
+    var descriptionYear = description ? $("[data-event-year]", description) : null;
+    var descriptionTitle = description ? $("[data-event-title]", description) : null;
+    var descriptionText = description ? $("[data-event-description]", description) : null;
     var setSlide = function (n) {
       active = (n + slides.length) % slides.length;
       slides.forEach(function (slide, i) {
@@ -162,6 +166,10 @@
         dot.classList.toggle("is-active", i === active);
         dot.setAttribute("aria-pressed", String(i === active));
       });
+      var current = slides[active];
+      if (descriptionYear) descriptionYear.textContent = current.dataset.eventYear || "";
+      if (descriptionTitle) descriptionTitle.textContent = current.dataset.eventTitle || "";
+      if (descriptionText) descriptionText.textContent = current.dataset.eventDescription || "";
     };
     var prev = $("[data-slide-prev]", slider);
     var next = $("[data-slide-next]", slider);
