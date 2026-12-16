@@ -23,6 +23,18 @@
     });
   }
 
+  /* ---- Mark the current navigation section ---- */
+  if (nav) {
+    var currentPath = window.location.pathname;
+    $$('a', nav).forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!href) return;
+      var target = new URL(href, window.location.href).pathname;
+      var isProjectPage = currentPath.indexOf('/projects/') !== -1 && target.endsWith('/projects.html');
+      if (target === currentPath || isProjectPage) a.setAttribute('aria-current', 'page');
+    });
+  }
+
   /* ---- Footer year ---- */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
