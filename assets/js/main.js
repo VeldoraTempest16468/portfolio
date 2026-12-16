@@ -146,6 +146,46 @@
     });
   }
 
+  /* ---- Home page event slideshow ---- */
+  var slider = $("[data-slider]");
+  if (slider) {
+    var slides = $$(".event-slide", slider);
+    var dots = $$('[data-slide-to]', slider);
+    var active = 0;
+    var setSlide = function (n) {
+      active = (n + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("is-active", i === active);
+        slide.setAttribute("aria-hidden", String(i !== active));
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === active);
+        dot.setAttribute("aria-pressed", String(i === active));
+      });
+    };
+    var prev = $("[data-slide-prev]", slider);
+    var next = $("[data-slide-next]", slider);
+    if (prev) prev.addEventListener("click", function () { setSlide(active - 1); });
+    if (next) next.addEventListener("click", function () { setSlide(active + 1); });
+    dots.forEach(function (dot) { dot.addEventListener("click", function () { setSlide(Number(dot.dataset.slideTo)); }); });
+    slider.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") setSlide(active - 1);
+      if (e.key === "ArrowRight") setSlide(active + 1);
+    });
+    var touchStart = null;
+    slider.addEventListener("touchstart", function (e) {
+      touchStart = e.changedTouches.length ? e.changedTouches[0].clientX : null;
+    }, { passive: true });
+    slider.addEventListener("touchend", function (e) {
+      if (touchStart === null || !e.changedTouches.length) return;
+      var delta = e.changedTouches[0].clientX - touchStart;
+      if (Math.abs(delta) > 45) setSlide(active + (delta < 0 ? 1 : -1));
+      touchStart = null;
+    }, { passive: true });
+    slider.tabIndex = 0;
+    setSlide(0);
+  }
+
   /* ---- Contact form: opens the visitor's own email app (no server needed) ---- */
   var form = $("#contact-form");
   if (form) {
