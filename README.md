@@ -1,6 +1,6 @@
 # Brandon Hsu — FTC Robotics Portfolio
 
-GitHub Pages website for FTC Team 16468 engineering, competition achievements, outreach, and professional connections.
+Static GitHub Pages website for FTC Team 16468 engineering, competition achievements, outreach, and professional connections.
 
 ## Pages
 - Home: short introduction, replaceable event slideshow, and featured event description.
@@ -10,3 +10,12 @@ GitHub Pages website for FTC Team 16468 engineering, competition achievements, o
 - Outreach: outreach events, mentoring, and community engagement.
 - Connect: industry, research, and public-service conversations.
 - Contact: email, GitHub, and Discord.
+
+## Replace photos
+See `IMAGE-GUIDE.md` for exact image paths and filenames. Missing images display placeholders showing the expected filename.
+
+## Discord
+Replace `YOUR_DISCORD_USER_ID` in `contact.html` with the Discord user ID from your profile link.
+
+## Local preview
+Open `index.html` in a browser, or serve this folder with any local static-file server.

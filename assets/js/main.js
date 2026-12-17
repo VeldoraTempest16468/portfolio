@@ -7,6 +7,26 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---- Light / dark theme switch ---- */
+  var themeButton = $(".theme-toggle");
+  var savedTheme = null;
+  try { savedTheme = window.localStorage.getItem("portfolio-theme"); } catch (e) {}
+  var applyTheme = function (theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeButton) {
+      var light = theme === "light";
+      themeButton.textContent = light ? "☾ Dark" : "☀ Light";
+      themeButton.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+      themeButton.setAttribute("aria-pressed", String(light));
+    }
+  };
+  applyTheme(savedTheme === "light" ? "light" : "dark");
+  if (themeButton) themeButton.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { window.localStorage.setItem("portfolio-theme", next); } catch (e) {}
+  });
+
   /* ---- Mobile navigation ---- */
   var toggle = $(".nav-toggle");
   var nav = $("#site-nav");
