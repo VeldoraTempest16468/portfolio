@@ -1,3 +1,5 @@
+See [PROJECTS.md](PROJECTS.md) for project pages, pictures and models.
+
 # Brandon Hsu — FTC Robotics Portfolio
 
 Static GitHub Pages website for FTC Team 16468 engineering, competition achievements, outreach, and professional connections.
