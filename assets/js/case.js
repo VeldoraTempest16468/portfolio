@@ -21,7 +21,6 @@ if(!p){
  ${p.sections.map(([h,t,k,c],i)=>`<section id="s${i}"><small>${num(i+1)} / ${num(p.sections.length)}</small><h2>${h}</h2><p>${t}</p>${fig(k,c,i+1)}</section>`).join('')}
  <section id="end"><small>Reflection</small><p>${p.takeaway}</p>
  ${(p.resources||[]).map(([label,url])=>`<a class="resource" href="${url}">${label} ↗</a>`).join('')}</section>
- <small>Related projects</small>${projects.filter(x=>p.related.includes(x.id)).map(x=>`<a class="related" href="${link(x)}">${x.title} ↗</a>`).join('')}
  </div></div><a class="listing" href="${link(next)}"><small>Next</small><div>${next.title}</div><span>→</span></a></article>
  <dialog><button aria-label="Close enlarged image">×</button><img alt=""></dialog>`;
  const modal=main.querySelector('dialog');
@@ -55,7 +54,15 @@ if(!p){
  const anchors=[...main.querySelectorAll('aside a')];
  function highlight(){
    let active=anchors.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<190).pop();
-   anchors.forEach(a=>a.classList.toggle('reading',a===active));
+   const end=document.getElementById('end').getBoundingClientRect();
+   const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+   if(atBottom || end.top<=Math.max(190,innerHeight*.5)) active=anchors.at(-1);
+   anchors.forEach(a=>{
+     a.classList.toggle('reading',a===active);
+     if(a===active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
  }
- addEventListener('scroll',highlight,{passive:true});highlight();
+ for(const event of ['scroll','resize','load','hashchange']) addEventListener(event,highlight,{passive:true});
+ highlight();
 }

@@ -15,7 +15,7 @@
     document.documentElement.setAttribute("data-theme", theme);
     if (themeButton) {
       var light = theme === "light";
-      themeButton.textContent = light ? "☾ Dark" : "☀ Light";
+      themeButton.textContent = light ? "☀ Light" : "☾ Dark";
       themeButton.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
       themeButton.setAttribute("aria-pressed", String(light));
     }
@@ -86,7 +86,7 @@
     img.replaceWith(box);
     if (link) link.classList.add("is-ph");
   }
-  $$("img").forEach(function (img) {
+  $$("img:not(.event-thumb)").forEach(function (img) {
     if (img.complete && img.naturalWidth === 0) toPlaceholder(img);
     else img.addEventListener("error", function () { toPlaceholder(img); });
   });
@@ -235,4 +235,34 @@
         "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   }
+})();
+
+// Optional thumbnails. Keep the text at full width until a photo loads.
+(() => {
+ const entries=document.querySelectorAll('.connect-entry[data-photo]');
+ if(!entries.length)return;
+ const viewer=document.createElement('dialog');
+ viewer.className='photo-view';
+ viewer.setAttribute('aria-label','Event photo');
+ viewer.innerHTML='<button aria-label="Close photo">×</button><img alt="">';
+ document.body.append(viewer);
+ viewer.onclick=()=>viewer.close();
+ for(const row of entries){
+   const photo=new Image();
+   photo.alt=row.querySelector('h2').textContent;
+   photo.className='event-thumb';
+   photo.onload=()=>{
+     const thumb=document.createElement('button');
+     thumb.className='photo-link';
+     thumb.setAttribute('aria-label','Enlarge photo for '+photo.alt);
+     thumb.append(photo);
+     thumb.onclick=()=>{
+       const full=viewer.querySelector('img');
+       full.src=photo.src;full.alt=photo.alt;viewer.showModal();
+     };
+     row.append(thumb);
+     row.classList.add('has-photo');
+   };
+   photo.src='assets/connect/'+row.dataset.photo+'.jpg';
+ }
 })();

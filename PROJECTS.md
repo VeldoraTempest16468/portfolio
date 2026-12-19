@@ -17,6 +17,6 @@ To link a sketch or CAD file, upload it beside the photos and add this property 
 ## Add a project
 
 1. Copy projects/spider-bot.html to projects/new-name.html. Change the title in the copy.
-2. In assets/js/projects.js duplicate the entire Spider-Bot object, separating objects with a comma. Set id to "new-name" and edit its text. Keep three stats. Each section has a title, paragraph, PNG basename and caption. Set model to false to skip 3D. Use existing project IDs for related links. Use plain text and escape double quotes.
+2. In assets/js/projects.js duplicate the entire Spider-Bot object, separating objects with a comma. Set id to "new-name" and edit its text. Keep three stats. Each section has a title, paragraph, PNG basename and caption. Set model to false to skip 3D. Use plain text and escape double quotes.
 3. Upload images in assets/projects/new-name/. The list, section numbers, contents and next links update automatically. Keep a README there with your filenames.
 4. Preview projects.html. Shared layout is in assets/js/case.js and styling is in assets/css/case.css.
