@@ -24,8 +24,8 @@
 .story section{border-top:1px solid var(--line);padding:44px 0}
 .cases .role p,#end p{color:var(--text)}
 .zoom,dialog button,.resource{cursor:pointer;background:var(--char);border:1px solid var(--line-2);border-radius:10px;color:var(--blue);padding:10px 16px}
-.zoom{width:100%;padding:0;cursor:zoom-in;overflow:hidden}
-.zoom img{width:100%;max-height:580px;object-fit:contain;display:block}
+.cases .zoom{display:block;width:100%;padding:0;border:0;background:transparent;line-height:0;cursor:zoom-in;overflow:hidden}
+.cases figure .zoom img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;border:1px solid var(--line-2);border-radius:10px}
 dialog{margin:auto;background:var(--char);border:0;padding:0}
 dialog::backdrop{background:#000d}dialog button{position:absolute;right:8px;top:8px;font-size:24px}
 dialog img{max-height:90vh;max-width:90vw}
