@@ -3,9 +3,9 @@
 Keep the exact filenames below so the site updates automatically. Upload your photos into these folders in the GitHub repository. JPG, PNG, and WebP files work if you also update the matching `src` filename in the relevant HTML page.
 
 ## Home slideshow
-- `assets/images/events/event-01.jpg` — Canada Cup / latest qualifier
-- `assets/images/events/event-02.jpg` — World Championship
-- `assets/images/events/event-03.jpg` — another recent team event
+- `assets/img/events/event-01.jpg` — Canada Cup / latest qualifier
+- `assets/img/events/event-02.jpg` — World Championship
+- `assets/img/events/event-03.jpg` — another recent team event
 
 ## Achievements
 - `assets/images/achievements/worlds-01.jpg` through `worlds-03.jpg`

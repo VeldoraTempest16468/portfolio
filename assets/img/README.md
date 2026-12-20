@@ -1,6 +1,10 @@
-# Images
+# Homepage slideshow
 
-Put your image files in this folder using exactly these filenames. Until a file exists, the page shows a labeled placeholder with the filename it expects.
+Upload JPEG photos to [events/](events/) as `event-01.jpg`, `event-02.jpg`, and `event-03.jpg` in slide order. Replace a file with the same name to update its photo. The slideshow uses an illustrated title when a photo is missing or unreadable.
+
+See the [image guide](../../IMAGE-GUIDE.md) for other pages and the [project guide](../../PROJECTS.md) for project slideshows.
+
+## Legacy image references
 
 Tips: JPG for photos, PNG for diagrams. Keep each file under about 500 KB (resize to around 1600 px wide). Rename files to match, or change the filename in the HTML.
 Also write real alt text: in each HTML page, replace the `alt="..."` description with a sentence describing the photo.
