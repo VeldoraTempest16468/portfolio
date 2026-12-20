@@ -22,19 +22,83 @@ if(!p){
  <section id="end"><small>Reflection</small><p>${p.takeaway}</p>
  ${(p.resources||[]).map(([label,url])=>`<a class="resource" href="${url}">${label} ↗</a>`).join('')}</section>
  </div></div><a class="listing" href="${link(next)}"><small>Next</small><div>${next.title}</div><span>→</span></a></article>
- <dialog><button aria-label="Close enlarged image">×</button><img alt=""></dialog>`;
+ <dialog><button aria-label="Close enlarged image">×</button><img alt=""><div class="plan-subtitle"></div></dialog>`;
  const modal=main.querySelector('dialog');
  modal.onclick=()=>modal.close();
- document.querySelectorAll('.plate').forEach(slot=>{
-   const img=new Image();
-   img.alt=slot.dataset.alt;
-   img.onload=()=>{
-     const button=document.createElement('button');
-     button.className='zoom';button.append(img);
-     button.onclick=()=>{const big=modal.querySelector('img');big.src=img.src;big.alt=img.alt;modal.showModal()};
-     slot.replaceWith(button);
+ main.querySelectorAll('.plate').forEach(slot=>{
+   const {key,alt}=slot.dataset;
+   const files=p.images?.[key] ?? [{file:key+'.png'}];
+   const frame=document.createElement('div');
+   frame.className='plan-frame';
+   frame.setAttribute('role','group');
+   frame.setAttribute('aria-label',alt);
+   frame.innerHTML=`<button type="button" class="zoom"></button>
+     <div aria-live="polite" class="plan-subtitle"></div>
+     <div class="plan-controls">
+       <button type="button" aria-label="Previous image">←</button>
+       <span aria-live="polite"></span>
+       <button type="button" aria-label="Next image">→</button>
+     </div>`;
+   const zoom=frame.querySelector('.zoom');
+   const subtitle=frame.querySelector('.plan-subtitle');
+   const controls=frame.querySelector('.plan-controls');
+   const count=controls.querySelector('span');
+   let current;
+   let moved=false;
+   const slides=files.map(({file,subtitle=''})=>{
+     const image=new Image();
+     image.alt=subtitle || alt;
+     const slide={image,subtitle,ready:false};
+     image.onload=()=>{
+       slide.ready=true;
+       if(slot.isConnected) slot.replaceWith(frame);
+       render();
+     };
+     image.src=folder+encodeURIComponent(file);
+     return slide;
+   });
+   function render(step=0){
+     const loaded=slides.filter(slide=>slide.ready);
+     const total=loaded.length;
+     if(!total) return;
+     if(step) moved=true;
+     const index=moved ? (loaded.indexOf(current)+step+total)%total : 0;
+     current=loaded[index];
+     zoom.replaceChildren(current.image);
+     subtitle.textContent=current.subtitle;
+     subtitle.hidden=!current.subtitle;
+     controls.hidden=total<2;
+     frame.classList.toggle('multiple',total>1);
+     count.textContent=(index+1)+' / '+total;
+   }
+   controls.firstElementChild.onclick=()=>render(-1);
+   controls.lastElementChild.onclick=()=>render(1);
+   frame.onkeydown=e=>{
+     if(controls.hidden || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+     e.preventDefault();
+     render(e.key==='ArrowLeft' ? -1 : 1);
    };
-   img.src=folder+slot.dataset.key+'.png';
+   let start;
+   zoom.ontouchstart=e=>{start=e.touches.length===1 ? e.touches[0] : null};
+   zoom.ontouchend=e=>{
+     if(!start || controls.hidden) return;
+     const end=e.changedTouches[0];
+     const dx=end.clientX-start.clientX;
+     if(Math.abs(dx)>Math.max(45,Math.abs(end.clientY-start.clientY))){
+       if(e.cancelable) e.preventDefault();
+       render(dx<0 ? 1 : -1);
+     }
+     start=null;
+   };
+   zoom.onclick=()=>{
+     const big=modal.querySelector('img');
+     big.src=current.image.src;
+     big.alt=current.image.alt;
+     const caption=modal.querySelector('.plan-subtitle');
+     caption.textContent=current.subtitle;
+     caption.hidden=!current.subtitle;
+     modal.showModal();
+   };
  });
  if(p.model){
    const url=folder+'model.glb';

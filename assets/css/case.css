@@ -53,3 +53,16 @@ model-viewer{width:100%;height:380px}
   text-align: center;
   text-wrap: balance;
 }
+
+.plan-frame [hidden]{display:none!important}
+.plan-frame .zoom{display:block}
+.plan-frame.multiple .zoom img{aspect-ratio:16/10;object-fit:contain}
+.plan-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.8rem}
+.plan-controls span{font:500 .9rem monospace;color:var(--muted)}
+.plan-controls button{width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:var(--char);color:var(--text);cursor:pointer;font-size:1.35rem}
+.plan-controls button:hover{color:var(--blue);border-color:var(--blue)}
+
+.plan-frame .zoom img { touch-action:pan-y pinch-zoom }
+.plan-frame .zoom:focus-visible { outline-offset:2px }
+.cases dialog .plan-subtitle {max-width:85vw;margin:.6rem auto;padding:0 1rem}
+.cases dialog img {max-height:76vh}

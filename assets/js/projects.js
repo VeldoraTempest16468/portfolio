@@ -1,7 +1,19 @@
+// Each image list is in slide order. Add { file: "another.jpg", subtitle: "Short caption" } after a comma.
+// BioBuzz Planning keeps its list in planning.js.
 // Copy one object to add a project. Each section is [heading, text, image name, caption].
 const projects = [
 {
- id:"biobuzz", title:"FTC BioBuzz Robot Development", tags:"Mechanical design · Systems integration",
+ id:"biobuzz",
+ images: {
+   cover: [{ file: "cover.png", subtitle: "CAD model of Team 16468’s competition robot." }],
+   chassis: [{ file: "chassis.png", subtitle: "Drivetrain layout with a 9-tooth pinion driving a 108-tooth gear." }],
+   extractor: [{ file: "extractor.png", subtitle: "" }],
+   intake: [{ file: "intake.png", subtitle: "" }],
+   kicker: [{ file: "kicker.png", subtitle: "" }],
+   turret: [{ file: "turret.png", subtitle: "" }],
+   launcher: [{ file: "launcher.png", subtitle: "" }],
+ },
+ title:"FTC BioBuzz Robot Development", tags:"Mechanical design · Systems integration",
  intro:"How do you get four pieces of pollen from a flower into a hive? Follow the path through our robot, from the first contact with the ramp to the last turn of the flywheel.",
  role:"As captain and programmer for Green Lemons #16468, I worked on the software that coordinates our mechanisms. We designed the robot around the handoff between each pair of mechanisms.",
  stats:[["12:1","Drive reduction"],["4","Pollen per load"],["70°","Launch angle"]],
@@ -16,7 +28,17 @@ const projects = [
  takeaway:"A load can reach the launcher perfectly centered and still miss if it arrives too quickly. That handoff led me to investigate the time between shots."
 },
 {
- id:"flywheel-launcher", title:"Flywheel Launcher Optimization", tags:"Java · Feedback control · Rotational dynamics",
+ id:"flywheel-launcher",
+ images: {
+   cover: [{ file: "cover.png", subtitle: "" }],
+   burst: [{ file: "burst.png", subtitle: "" }],
+   controller: [{ file: "controller.png", subtitle: "" }],
+   feed: [{ file: "feed.png", subtitle: "" }],
+   drive: [{ file: "drive.png", subtitle: "" }],
+   inertia: [{ file: "inertia.png", subtitle: "" }],
+   comparison: [{ file: "comparison.png", subtitle: "" }],
+ },
+ title:"Flywheel Launcher Optimization", tags:"Java · Feedback control · Rotational dynamics",
  intro:"The first shot went long. The fourth fell short. I logged the flywheel speed through a four-shot burst to find out what changed in the fraction of a second between them.",
  role:"I worked on the Java controller, logged bursts and adjusted the kicker speed. We also changed how the launcher transferred and stored energy.",
  stats:[["500 → 200","RPM lost per burst"],["±60 → ±15","RPM oscillation"],["224 g","Added flywheel mass"]],
@@ -31,7 +53,15 @@ const projects = [
  takeaway:"Starting from rest now took 0.90 seconds to reach 3,000 RPM, up from 0.25 seconds. That made the timing of spin-up more important. I still had to check where the fourth shot landed, even when the RPM trace looked better."
 },
 {
- id:"autonomous-navigation", title:"Autonomous Consistency", tags:"Java · Limelight · AprilTags",
+ id:"autonomous-navigation",
+ images: {
+   cover: [{ file: "cover.png", subtitle: "" }],
+   opening: [{ file: "opening.png", subtitle: "" }],
+   tags: [{ file: "tags.png", subtitle: "" }],
+   branches: [{ file: "branches.png", subtitle: "" }],
+   second: [{ file: "second.png", subtitle: "" }],
+ },
+ title:"Autonomous Consistency", tags:"Java · Limelight · AprilTags",
  intro:"A shot can change which hive is available. I wrote the autonomous routine to check what happened after launching before committing to the next scoring path.",
  role:"I used a turret-mounted Limelight to read the hive’s AprilTags and connected the result to the robot’s path selection.",
  stats:[["3","Starting strategies"],["2","Hive states"],["1","Turret camera"]],
@@ -44,7 +74,16 @@ const projects = [
  takeaway:"I separated two questions in the code. The camera tells me which hive is available. The localization system tells me where the robot is relative to it."
 },
 {
- id:"localization", title:"Localization & Turret Tracking", tags:"Odometry · Geometry · PID control",
+ id:"localization",
+ images: {
+   cover: [{ file: "cover.png", subtitle: "" }],
+   vision: [{ file: "vision.png", subtitle: "" }],
+   pod: [{ file: "pod.png", subtitle: "" }],
+   test: [{ file: "test.png", subtitle: "" }],
+   geometry: [{ file: "geometry.png", subtitle: "" }],
+   tracking: [{ file: "tracking.png", subtitle: "" }],
+ },
+ title:"Localization & Turret Tracking", tags:"Odometry · Geometry · PID control",
  intro:"After four laps around the field, our position estimate was off by ten inches. Changing the springs in our odometers brought that error down to one inch.",
  role:"I used the robot’s position and heading to calculate the turret’s target angle. Our team built and tested the sprung odometers that supply the motion measurements.",
  stats:[["10″ → 1″","Position error"],["4","Field laps"],["2,000″","Test distance"]],
@@ -58,7 +97,15 @@ const projects = [
  takeaway:"A turret can reach its commanded angle precisely and still point in the wrong direction if the robot’s position estimate is off. That made the four-lap test part of my aiming work too."
 },
 {
- id:"spider-bot", title:"Spider-Bot Summer Camp", tags:"3D printing · Arduino Uno · C++",
+ id:"spider-bot",
+ images: {
+   cover: [{ file: "cover.png", subtitle: "" }],
+   prototype: [{ file: "prototype.png", subtitle: "" }],
+   parts: [{ file: "parts.png", subtitle: "" }],
+   wave: [{ file: "wave.png", subtitle: "" }],
+   camp: [{ file: "camp.png", subtitle: "" }],
+ },
+ title:"Spider-Bot Summer Camp", tags:"3D printing · Arduino Uno · C++",
  intro:"I designed a four-legged robot that campers could build, program and take home. Eight students spent the week turning printed parts into robots that could wave, crawl and dance.",
  role:"I helped design the robot and curriculum, taught myself C++ to program the Arduino Uno, and taught campers how to bring their own builds to life.",
  stats:[["4","Legs"],["8","Campers"],["1","Robot per camper"]],

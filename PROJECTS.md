@@ -1,10 +1,19 @@
 # Updating Projects on GitHub
 
-Merge this folder into your repository at the same level as index.html. Keep your existing photo folders. No build step is required. For a projects-only update, upload projects.html, projects/, assets/projects/, assets/css/case.css, assets/js/projects.js and assets/js/case.js. Keep the original style.css and main.js.
+Merge this folder into your repository at the same level as index.html. Keep your existing photo folders. No build step is required. For a projects-only update, upload projects.html, projects/, assets/projects/, assets/css/case.css, assets/js/projects.js, assets/js/planning.js and assets/js/case.js. Keep the original style.css and main.js.
 
 ## Replace pictures
 
-Open assets/projects/ and choose a folder. Each README lists the exact PNG filenames and the captions they match. In GitHub choose Add file → Upload files, drop in the PNGs, and commit. Export as PNG first. Renaming JPEG extensions won't convert them. Use lowercase filenames. Try 1600 px wide for photos and high-resolution graphs with legible labels. Click an uploaded image to enlarge it. Missing images retain the dotted placeholder.
+Upload photos to the matching folder in `assets/projects/`. In `assets/js/projects.js`, find the project ID and its `images` list. Each cover or section has its own list. For BioBuzz Planning, edit `assets/js/planning.js` instead.
+
+For example, to add another chassis photo, replace the chassis entry with
+
+    chassis: [
+      { file: "chassis.png", subtitle: "Original drivetrain comparison" },
+      { file: "chassis-2.jpg", subtitle: "Revised gear spacing" },
+    ],
+
+Match filenames and extensions exactly. Use an empty string for no subtitle. The order here sets the slide order. Missing images are skipped. With two or more available images, use the arrows, swipe, or focus the gallery and press the left or right arrow key. Select an image to enlarge it. The figure caption below the gallery applies to the whole group.
 
 ## Add 3D and code
 
