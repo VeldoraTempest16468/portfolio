@@ -1,9 +1,10 @@
-// Add or remove filenames here. Upload pictures to assets/projects/biobuzz/.
+// Edit each subtitle here. Use "" to leave it blank.
+// Upload pictures to assets/projects/biobuzz/.
 // The order below is the slide order. Match capitalization and extensions exactly.
 const planningImages = [
-  "planning-1.jpg",
-  "planning-2.jpg",
-  "planning-3.jpg",
+  { file: "planning-1.jpg", subtitle: "Launcher concept showing the motor, flywheel, and extra roller." },
+  { file: "planning-2.jpg", subtitle: "CAD sketch measuring roller spacing and clearance above the ramp." },
+  { file: "planning-3.jpg", subtitle: "" },
 ];
 
 (() => {
@@ -35,11 +36,14 @@ const planningImages = [
     controls.append(previous,count,next);
     const original=(slot || figure.querySelector(".zoom")).cloneNode(true);
     figure.firstElementChild.replaceWith(frame);
-    frame.append(original,controls);
+    const caption = document.createElement('div');
+    caption.className = 'plan-subtitle';
+    caption.setAttribute('aria-live', 'polite');
+    frame.append(original,caption,controls);
     let current=0, moved=false;
-    const slides=planningImages.map((file,i)=>{
+    const slides=planningImages.map(({file,subtitle},i)=>{
       const image=new Image();
-      image.alt='Robot planning image '+(i+1);
+      image.alt=subtitle || 'Robot planning image '+(i+1);
       const button=document.createElement('button');
       button.className='zoom';
       button.hidden=true;
@@ -50,22 +54,23 @@ const planningImages = [
         large.alt=image.alt;
         modal.showModal();
       };
-      const slide={button,ready:false};
+      const slide={button,subtitle,ready:false};
       image.onload=()=>{slide.ready=true; render()};
       image.src='../assets/projects/biobuzz/'+encodeURIComponent(file);
-      frame.insertBefore(button,controls);
+      frame.insertBefore(button,caption);
       return slide;
     });
     function render(){
       const usable=slides.filter(s=>s.ready);
-      const available=usable.length ? usable : slides;
+      const available=usable;
       if(!moved || !available.includes(slides[current])) current=slides.indexOf(available[0]);
       const selected=slides[current];
       original.hidden=!!usable.length;
       slides.forEach(s=>s.button.hidden=!s.ready || s!==selected);
       controls.hidden=available.length<2;
       count.textContent=(available.indexOf(selected)+1)+' / '+available.length;
-      if(!usable.length && slot && selected) original.querySelector('small').textContent='Image placeholder · '+(current+1);
+      caption.textContent=selected?.subtitle || '';
+      caption.hidden=!caption.textContent;
     }
     function move(delta){
       const loaded=slides.filter(s=>s.ready);
