@@ -14,7 +14,7 @@ Keep the exact filenames below so the site updates automatically. Upload your ph
 ## Outreach
 - `assets/images/outreach/outreach-01.jpg` through `outreach-10.jpg`, in the same order as the outreach sections on `outreach.html`.
 
-If a photo is not uploaded yet, the page displays a placeholder showing the expected filename.
+If a photo is not uploaded yet, the slideshow displays an illustrated event title, and achievements and outreach use text-only layouts. Adding photos at the paths above restores them automatically.
 
 ## Discord
 In `contact.html`, replace `YOUR_DISCORD_USER_ID` in the Discord link with your Discord user ID. The link opens your Discord profile, where visitors can send a friend request.

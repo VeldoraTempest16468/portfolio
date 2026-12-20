@@ -488,7 +488,7 @@ form textarea { min-height: 9rem; resize: vertical; }
   --blue: #21843a;
   --blue-2: #17672c;
 }
-:root[data-theme="light"] .site-header { background: rgba(245, 250, 245, 0.9); }
+:root[data-theme="light"] .site-header { background: rgba(255,255,255,.95); }
 :root[data-theme="light"] .nav { background: var(--navy); }
 :root[data-theme="light"] .btn.primary { color: #ffffff; }
 :root[data-theme="light"] .btn.primary:hover { background: #2b9948; border-color: #2b9948; }
@@ -526,12 +526,12 @@ body > main { flex:1; }
 .page-title,.home-intro { padding:var(--intro-space) 0 var(--intro-gap); }
 .page-title > .eyebrow,.home-intro .eyebrow { display:none; }
 #main > div.cases { padding-top:var(--intro-space); }
-#main :is(.page-title,.home-intro,div.cases) h1 {
+#main :is(.page-title,div.cases) h1 {
   font: 750 clamp(2rem, 5.25vw,4.25rem)/1.07 var(--f-head);
   letter-spacing:-.045em; margin:0; overflow-wrap:anywhere;
 }
 #main > div.cases h1 { margin-bottom:var(--intro-gap); }
-#main :is(.page-title,.home-intro,div.cases) h1::before {
+#main :is(.page-title,div.cases) h1::before {
   content:""; display:block; height:3px; width:2.6rem;
   background:var(--blue); border-radius:2rem; margin-bottom:1.1rem;
 }
@@ -589,3 +589,117 @@ body > main { flex:1; }
 .contact-list strong { overflow-wrap:anywhere; }
 .contact-list .team-mark { display:block; width:28px; height:28px; background:center 15% / 173% auto no-repeat url("../icons/team.png"); filter:grayscale(1) brightness(.67) contrast(8) invert(1); }
 :root[data-theme=light] .contact-list .team-mark { filter:grayscale(1) brightness(.67) contrast(8); mix-blend-mode:multiply; }
+
+/* Shared navigation and type */
+:root {
+  --navy:#060707; --text:#f6f8f7; --muted:#b3bcb8; --blue:#66ed99;
+  --line:#ffffff20; --line-2:#ffffff40;
+}
+:root[data-theme="light"] {
+  --navy:#fff; --text:#111714; --muted:#47574e; --blue:#08763d;
+  --line:#10261b24; --line-2:#10261b48;
+}
+.site-header {background:color-mix(in srgb,var(--navy) 94%, transparent)}
+.brand {display:flex;align-items:center;gap:.8rem;font-stretch:normal;letter-spacing:-.035em;font-size:1.22rem}
+.brand::before {
+  content:""; width:1.4rem;height:1.3rem;transform:skew(-24deg);
+  background:linear-gradient(90deg,var(--blue) 27%,transparent 27% 38%,var(--blue) 38% 65%,transparent 65% 76%,var(--blue) 76%);
+}
+.nav a[aria-current],.nav a:hover {color:var(--blue)}
+.bar .theme-toggle,.nav-toggle {border-radius:6px;min-height:40px}
+@media(min-width:961px){
+  .bar {height:4.8rem}
+  .nav {margin-left:auto;margin-right:clamp(1rem,3vw,3rem)}
+  .bar .theme-toggle {order:2}
+  .nav ul {gap:clamp(1rem,2vw,1.85rem)}
+}
+:focus-visible {outline:2px solid var(--blue);outline-offset:4px}
+h2,h3 {font-stretch:normal;text-wrap:balance}
+#main section.page-title h1 {font-size:clamp(2rem,8vw,4.6rem)}
+.page-title {border-bottom:1px solid var(--line);margin-bottom:var(--intro-gap)}
+#main .listing {transition:color .2s,padding .2s}
+#main .listing:hover {background:none;padding-inline:.5rem;color:var(--blue)}
+.site-footer {font-size:.92rem}
+
+/* The assembly sits directly on the drawing grid. */
+.home-intro {position:relative;isolation:isolate;padding:clamp(3rem,5vw,5rem) 0;border-bottom:1px solid var(--line)}
+.home-intro::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.55;
+  mask-image:radial-gradient(ellipse 42% 80% at 74% 50%,black,transparent);
+}
+.home-intro .wrap {display:grid;grid-template-columns:49% 51%;align-items:center}
+.home-intro .eyebrow {display:flex;align-items:center;gap:.8rem;font-size:clamp(.63rem,1vw,.76rem);letter-spacing:.14em}
+.home-intro .eyebrow::before {content:"";width:2rem;height:2px;background:currentColor}
+#main .home-intro h1::before {display:none}
+#main .home-intro h1 {font-weight:750;font-stretch:normal;font-size:clamp(3rem,7.2vw,5.85rem);letter-spacing:-.065em;line-height:1.04}
+.home-intro h1 span {color:var(--blue)}
+.home-lede {max-width:43ch;margin:1.35rem 0 2rem;font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.work-link {display:inline-flex;align-items:center;gap:1.7rem;background:var(--blue);color:var(--navy);padding:.78rem 1.25rem;border-radius:6px;font-weight:600;text-decoration:none;font-size:1rem}
+.work-link span {font:1.4rem/1 Arial;transition:transform .22s}
+.work-link:hover span {transform:translateX(5px)}
+.assembly {position:relative;display:block;text-decoration:none}
+.assembly img {width:100%;height:auto;transition:transform .45s ease}
+.assembly:hover img {transform:translateY(-6px)}
+.assembly span {position:absolute;right:3%;bottom:1%;color:var(--muted);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.assembly:hover span {color:var(--blue)}
+.home-events {padding-top:clamp(2.5rem,5vw,4.2rem)}
+.home-events .s-head {display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.55rem}
+.home-events .s-head p {font-size:1rem}
+.home-events .event-slider {border:0;background:none}
+.slide-label {color:white}
+.event-slides:has(.is-active.event-art) {aspect-ratio:auto;min-height:clamp(15rem,23vw,19rem)}
+.event-art {background:#0d2118 url("../icons/trajectory.svg") right center / auto 100% no-repeat}
+.event-art:nth-child(2) {background-position:70% center}
+.event-art:nth-child(3) {background-position:45% center}
+#main .event-art .slide-label {inset:0;justify-content:center;padding:5%;background:linear-gradient(90deg,#0d2118 10%,#0d2118ea 38%,transparent)}
+.event-art strong {font:650 clamp(1.8rem,3.5vw,3rem)/1.08 var(--f-head);letter-spacing:-.04em;max-width:18ch;text-wrap:balance}
+.event-art span {color:#79efa7}
+.slider-controls {padding-inline:0;border:none}
+.slider-controls button {font-size:1.3rem}
+.slider-dots button,.slider-dots button.is-active {background:none;width:28px;height:40px}
+.slider-dots button::after {content:"";display:block;height:3px;background:var(--line-2)}
+.slider-dots button.is-active::after {background:var(--blue)}
+.event-description {padding-top:1rem}
+
+/* Use the full reading width when an entry has no photography yet. */
+:is(.achievement-gallery,.outreach-photo):not(:has(img:not([hidden]))) {display:none}
+:is(.achievement-feature,.outreach-card):not(:has(img:not([hidden]))) {display:block}
+@media(min-width:851px){
+  :is(.achievement-feature,.outreach-card):not(:has(img:not([hidden]))) > :is(.achievement-copy,.outreach-copy) {
+    display:grid;grid-template-columns:38% 1fr;column-gap:6%;align-items:start;
+  }
+  :is(.achievement-copy,.outreach-copy) > :is(.eyebrow,h2) {grid-column:1}
+  :is(.achievement-copy,.outreach-copy) > :is(h3,p:not(.eyebrow)) {grid-column:2}
+  :is(.achievement-copy,.outreach-copy) > :nth-child(3) {grid-row:1 / span 2}
+  .achievement-copy:has(h3) > h3:nth-child(3) {grid-row:1}
+}
+@media(max-width:800px){
+  .home-intro .wrap {grid-template-columns:1fr}
+  .home-intro {padding:2.6rem 0 1.8rem}
+  .home-intro::before {mask-image:radial-gradient(ellipse 75% 48% at 50% 75%,black,transparent)}
+  #main .home-intro h1 {font-size:clamp(2.65rem,13vw,5rem)}
+  .home-lede {margin:.9rem 0 1.3rem}
+  .assembly {width:min(100%,430px);margin:1rem auto 0}
+  .assembly span {font-size:.62rem}
+  .home-events .s-head {display:block}
+  .home-events .s-head p {margin-top:.5rem}
+  .event-art {background-position:30% center}
+  #main .event-art .slide-label {background:#07150e99}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes enter {from {opacity:0;transform:translateY(14px)}}
+  .intro-copy > *, .assembly img, .nav.open {animation:enter .55s ease-out backwards}
+  .intro-copy h1 {animation-delay:60ms}
+  .home-lede {animation-delay:120ms}
+  .work-link,.assembly img {animation-delay:180ms}
+  @supports (animation-timeline:view()){
+    @keyframes drift {to {transform:translateY(6%)}}
+    .assembly {animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}

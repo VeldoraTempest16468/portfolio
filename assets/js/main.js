@@ -31,6 +31,12 @@
   var toggle = $(".nav-toggle");
   var nav = $("#site-nav");
   if (toggle && nav) {
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
@@ -45,7 +51,7 @@
 
   /* ---- Mark the current navigation section ---- */
   if (nav) {
-    var currentPath = window.location.pathname;
+    var currentPath = window.location.pathname.replace(/\/$/, "/index.html");
     $$('a', nav).forEach(function (a) {
       var href = a.getAttribute('href');
       if (!href) return;
@@ -58,33 +64,14 @@
   /* ---- Footer year ---- */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---- Image placeholders ----
-     If an image file is missing, show a labeled placeholder that
-     tells you the exact filename to add to assets/img/. */
+  /* Keep captions and controls usable while photos are pending. */
   function toPlaceholder(img) {
-    if (img.dataset.ph) return;
-    img.dataset.ph = "1";
-    var file = (img.getAttribute("src") || "").replace(/^(\.\.\/)?/, "");
-    var kind = img.dataset.kind || "Photo";
-    var box = document.createElement("div");
-    box.className = "ph";
-    box.setAttribute("role", "img");
-    box.setAttribute("aria-label", kind + " placeholder: " + (img.alt || file));
-
-    var a = document.createElement("strong");
-    a.textContent = kind + " placeholder";
-    var b = document.createElement("span");
-    b.textContent = img.alt || "";
-    var c = document.createElement("span");
-    c.className = "fn";
-    c.textContent = "Add file: " + file;
-    box.appendChild(a);
-    if (img.alt) box.appendChild(b);
-    box.appendChild(c);
-
+    var slide = img.closest(".event-slide");
+    if (slide) slide.classList.add("event-art");
     var link = img.closest("a");
-    img.replaceWith(box);
     if (link) link.classList.add("is-ph");
+    img.hidden = true;
+    img.style.display = "none";
   }
   $$("img:not(.event-thumb)").forEach(function (img) {
     if (img.complete && img.naturalWidth === 0) toPlaceholder(img);

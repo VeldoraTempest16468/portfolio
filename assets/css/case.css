@@ -37,3 +37,11 @@ model-viewer{width:100%;height:380px}
 .measures div,.measures div+div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;border:0;font-size:.9rem;text-align:right}
 .plate{aspect-ratio:1.5}.listing{gap:12px}.crumb{margin-bottom:2rem}
 }
+
+/* Preserve figure captions when a project image is pending. */
+.cases .plate:empty {display:none}
+.cases figure:has(.plate:empty) {border-left:2px solid var(--line-2);padding-left:1rem}
+.cases .leadcase:not(:has(.zoom, #viewer button)) {display:block}
+.cases .leadcase h1 {max-width:22ch}
+.cases .zoom {border:0;border-radius:6px}
+.cases .story p {line-height:1.75}

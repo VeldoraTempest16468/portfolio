@@ -10,7 +10,7 @@ if(!p){
  document.title=p.title+' | Brandon Hsu';
  document.querySelector('meta[name=description]').content=p.intro;
  const folder='../assets/projects/'+p.id+'/';
- const fig=(key,label,i)=>`<figure><div class="plate" data-key="${key}" data-alt="${label}"><span aria-hidden="true">＋</span><b>${label}</b><small>IMAGE PLACEHOLDER</small></div><figcaption><small>FIG. ${num(i)}</small> ${label}</figcaption></figure>`;
+ const fig=(key,label,i)=>`<figure><div class="plate" data-key="${key}" data-alt="${label}"></div><figcaption><small>FIG. ${num(i)}</small> ${label}</figcaption></figure>`;
  const next=projects[(idx+1)%projects.length];
  main.innerHTML=`<article class="wrap cases">
  <div class="crumb"><a href="../projects.html">← All projects</a><small>PROJECT ${num(idx+1)} / ${num(projects.length)}</small></div>
